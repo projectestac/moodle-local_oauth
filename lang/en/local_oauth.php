@@ -19,7 +19,6 @@ $string['auth_question'] = 'Do you want to authorize <strong>{$a}</strong>?';
 $string['auth_question_desc'] = 'This application is asking to have access this information over your account:';
 $string['auth_question_login'] = 'This application is to access your login information';
 
-
 $string['oauth:manageclients'] = 'Manage OAuth provider Clients';
 
 $string['client_not_exists'] = 'Client does not exist';
@@ -40,3 +39,5 @@ $string['event_user_info_request_failed'] = 'User info request failed';
 
 $string['client_id_help'] = 'Identifier to be used from the client form in order to reference this provider. It has to be unique. For instance, a valid identifier could be "blog1" or "nodes".';
 $string['redirect_uri_help'] = 'URI where to redirect after login. For instance, for XTECBlocs or Nodes, the redirect URI are like: <ul><li>XTECBlocs: <i>https://blocs.xtec.cat/nomdelbloc/wp-content/plugins/wordpress-social-login/hybridauth/callbacks/moodle.php</i></li><li>NODES: <i>https://agora.xtec.cat/nomdelcentre/wp-content/plugins/wordpress-social-login/hybridauth/callbacks/moodle.php</i></li></ul>';
+
+$string['authorize'] = 'Authorize';

@@ -19,7 +19,6 @@ $string['auth_question'] = '¿Quiere autorizar el acceso a <strong>{$a}</strong>
 $string['auth_question_desc'] = 'La aplicación está pidiendo acceso a la siguiente información de su cuenta:';
 $string['auth_question_login'] = 'Esta aplicación quiere acceder a su información de login';
 
-
 $string['oauth:manageclients'] = 'Gestionar los clientes del proveedor de OAuth';
 
 $string['client_not_exists'] = 'El cliente no existe';
@@ -40,3 +39,5 @@ $string['event_user_info_request_failed'] = 'Error en la petición de datos de u
 
 $string['client_id_help'] = 'ID de la aplicación para utilizar en el formulario del cliente (XTECBlocs o Nodes) para referenciar el proveedor. Debe ser único. Por ejemplo, un ID de la aplicación válido puede ser "blog1" o "nodes".';
 $string['redirect_uri_help'] = 'URI donde redirigir después de la autenticación. Por ejemplo, para XTECBlocs o Nodes, la URL de redirección debe ser parecida a: <ul><li>XTECBlocs: <i>https://blocs.xtec.cat/nomdelbloc/wp-content/plugins/wordpress-social-login/hybridauth/callbacks/moodle.php</i></li><li>NODES: <i>https://agora.xtec.cat/nomdelcentre/wp-content/plugins/wordpress-social-login/hybridauth/callbacks/moodle.php</i></li></ul>';
+
+$string['authorize'] = 'Autorizar';
