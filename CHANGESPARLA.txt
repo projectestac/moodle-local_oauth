@@ -1,0 +1,79 @@
+CANVIS PARLA respecte al plugin original local_oauth
+====================================================
+
+2026-09-28 - Eliminació de les parts específiques d'Àgora-Nodes
+---------------------------------------------------------------
+
+Motiu: el plugin incloïa funcionalitat exclusiva per donar d'alta el client
+OAuth d'Àgora-Nodes, que no es fa servir en aquest projecte.
+
+index.php
+  - Eliminada l'acció 'addnodes' del switch. Creava automàticament el client
+    'nodes' amb oauth_add_wordpress_client('nodes', get_service_url('nodes')).
+  - Eliminat el botó "Afegeix client Àgora-Nodes" de la llista de clients
+    (només es mostrava si is_agora() i is_service_enabled('nodes')).
+  - Conseqüència: el plugin ja no depèn de les funcions externes d'Àgora
+    get_service_url() ni is_service_enabled().
+
+lang/ca, lang/es, lang/en, lang/zh_cn (local_oauth.php)
+  - Eliminada la cadena 'addnodesclient'.
+  - 'client_id_help': tret l'esment a Nodes i l'exemple "nodes".
+  - 'redirect_uri_help': tret l'esment a Nodes i l'exemple d'URL de NODES.
+
+No s'ha modificat
+  - Acció 'addwordpress' i oauth_add_wordpress_client() (locallib.php): són
+    per a clients WordPress en general (XTECBlocs), no exclusius de Nodes.
+    (Eliminades posteriorment, vegeu l'entrada següent.)
+  - Branca is_agora() de index.php: és d'Àgora, no de Nodes.
+    (Eliminada posteriorment, vegeu l'entrada següent.)
+  - OAuth2/Storage/CouchbaseDB.php: l'esment a "node" es refereix a Couchbase.
+
+Notes de desplegament
+  - Cal purgar les memòries cau de Moodle perquè deixi de carregar les
+    cadenes d'idioma antigues.
+  - Si ja existeix un client amb client_id = 'nodes' a la taula
+    oauth_clients, no s'esborra automàticament; si no es vol, cal esborrar-lo
+    manualment des de la pantalla d'administració del plugin.
+
+
+2026-09-28 - Eliminació de les parts específiques de WordPress (XTECBlocs)
+--------------------------------------------------------------------------
+
+Motiu: el plugin incloïa una drecera per donar d'alta clients OAuth de blogs
+WordPress amb el plugin "WordPress Social Login" (XTECBlocs), que no es fa
+servir en aquest projecte. Els clients WordPress es poden continuar donant
+d'alta, si cal, amb el formulari genèric "Afegeix client nou".
+
+index.php
+  - Eliminada l'acció 'addwordpress' del switch.
+  - Eliminada la branca is_agora(), que mostrava els botons "Afegeix client
+    XTECBlocs" i "Afegeix altres clients". Ara sempre es mostra només el
+    botó genèric "Afegeix client nou" (cadena 'addclient').
+  - Conseqüència: el plugin ja no depèn de la funció externa d'Àgora
+    is_agora().
+
+forms.php
+  - Eliminada la classe local_oauth_clients_wp_form (formulari simplificat
+    amb client_id + URL del blog).
+
+locallib.php
+  - Eliminada la funció oauth_add_wordpress_client(), que construïa el
+    redirect_uri afegint
+    'wp-content/plugins/wordpress-social-login/hybridauth/callbacks/moodle.php'
+    a la URL del blog.
+  - Es manté generate_secret(), que també es fa servir a index.php (acció
+    'add').
+
+lang/ca, lang/es, lang/en, lang/zh_cn (local_oauth.php)
+  - Eliminades les cadenes 'addwordpressclient', 'addotherclient' i 'wp_url'.
+  - 'client_id_help': tret l'esment a XTECBlocs; l'exemple "blog1" passa a
+    ser "app1".
+  - 'redirect_uri_help': tret l'exemple d'URL de XTECBlocs/WordPress; queda
+    només la descripció del camp.
+
+Notes de desplegament
+  - Cal purgar les memòries cau de Moodle.
+  - Els clients WordPress ja existents a la taula oauth_clients no es veuen
+    afectats: continuen funcionant i es poden editar o esborrar des de la
+    pantalla d'administració del plugin.
+

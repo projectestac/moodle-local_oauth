@@ -57,39 +57,6 @@ class local_oauth_clients_form extends moodleform {
     }
 }
 
-class local_oauth_clients_wp_form extends moodleform {
-
-    function definition() {
-
-        $bform =& $this->_form;
-        $bform->addElement('hidden', 'action', 'addwordpress');
-        $bform->setType('action', PARAM_ALPHANUMEXT);
-
-        $bform->addElement('text', 'client_id', get_string('client_id', 'local_oauth'), array('maxlength' => 80, 'size' => 45));
-        $bform->addRule('client_id', null, 'required', null, 'client');
-        $bform->setType('client_id', PARAM_TEXT);
-        $bform->addHelpButton('client_id', 'client_id', 'local_oauth');
-
-        $bform->addElement('text', 'url', get_string('wp_url', 'local_oauth'), array('maxlength' => 1333, 'size' => 45));
-        $bform->addRule('url', null, 'required', null, 'client');
-        $bform->setType('url', PARAM_URL);
-
-        $this->add_action_buttons();
-
-    }
-
-    function validation($data, $files) {
-        global $DB;
-
-        $errors = parent::validation($data, $files);
-        if ($DB->record_exists('oauth_clients', array('client_id' => $data['client_id']))) {
-            $errors['client_id'] = get_string('client_id_existing_error', 'local_oauth');
-        }
-
-        return $errors;
-    }
-}
-
 class local_oauth_authorize_form extends moodleform {
 
     function definition() {

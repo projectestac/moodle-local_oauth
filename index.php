@@ -1,9 +1,9 @@
 <?php
-require_once('../../config.php');
-require_once("{$CFG->libdir}/formslib.php");
-require_once($CFG->libdir . '/adminlib.php');
-require_once('forms.php');
-require_once('locallib.php');
+require_once '../../config.php';
+require_once "{$CFG->libdir}/formslib.php";
+require_once $CFG->libdir . '/adminlib.php';
+require_once 'forms.php';
+require_once 'locallib.php';
 
 require_login();
 
@@ -81,33 +81,6 @@ switch ($action) {
 
         break;
 
-    case 'addwordpress':
-        $bform = new local_oauth_clients_wp_form();
-        if ($bform->is_cancelled()) {
-            $view_table = true;
-            break;
-        } else {
-            if ($fromform = $bform->get_data() and confirm_sesskey()) {
-                if (!oauth_add_wordpress_client($fromform->client_id, $fromform->url)) {
-                    throw new \moodle_exception('insert_error', 'local_oauth');
-                }
-                echo $OUTPUT->notification(get_string('saveok', 'local_oauth'), 'notifysuccess');
-                $view_table = true;
-                break;
-            }
-        }
-        $bform->display();
-        break;
-
-    case 'addnodes':
-        require_sesskey();
-        if (!oauth_add_wordpress_client('nodes', get_service_url('nodes'))) {
-            throw new \moodle_exception('insert_error', 'local_oauth');
-        }
-        echo $OUTPUT->notification(get_string('saveok', 'local_oauth'), 'notifysuccess');
-        $view_table = true;
-        break;
-
     case 'del':
         // Get values
         $confirm = optional_param('confirm', 0, PARAM_INT);
@@ -144,15 +117,7 @@ switch ($action) {
 if ($view_table) {
     echo '<p>';
 
-    if (function_exists('is_agora') && is_agora()) {
-        if (is_service_enabled('nodes') && !$DB->record_exists('oauth_clients', array('client_id' => 'nodes'))) {
-            echo '<a href="index.php?action=addnodes&sesskey=' . sesskey() . '" class="btn btn-primary" style="margin-right: 10px;">' . get_string('addnodesclient', 'local_oauth') . '</a>';
-        }
-        echo '<a href="index.php?action=addwordpress" class="btn btn-primary" style="margin-right: 10px;">' . get_string('addwordpressclient', 'local_oauth') . '</a>';
-        echo '<a href="index.php?action=add" class="btn">' . get_string('addotherclient', 'local_oauth') . '</a>';
-    } else {
-        echo '<a href="index.php?action=add" class="btn">' . get_string('addclient', 'local_oauth') . '</a>';
-    }
+    echo '<a href="index.php?action=add" class="btn">' . get_string('addclient', 'local_oauth') . '</a>';
 
     echo '</p>';
 
